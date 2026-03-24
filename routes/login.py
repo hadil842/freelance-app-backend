@@ -1,7 +1,6 @@
-from flask import Flask, jsonify, request
-from flask_cors import CORS, cross_origin
+from flask import jsonify, request
 from pymongo import MongoClient
-from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import check_password_hash
 from flask import Blueprint
 
 login_bp = Blueprint('login', __name__)
@@ -26,11 +25,12 @@ def loginclient():
             return jsonify({"message": "user not found"}), 404
         
         if check_password_hash(result.get("password"),data.get("password")):
-            return jsonify({"message": "login successful"}), 200
+            return jsonify({"message": "login successful","id":result.inserted_id}), 200
         else:
             return jsonify({"message": "invalid password"}), 401
 
     except Exception as e:
+        print(str(e))
         return jsonify({'error':str(e)}), 500
 @login_bp.route('/loginfreel', methods=['POST'])
 def loginfreel():
@@ -44,7 +44,7 @@ def loginfreel():
             return jsonify({"message": "freelancer not found"}), 404
         
         if check_password_hash(result.get("password"),data.get("password")):
-            return jsonify({"message": "login successful"}), 200
+            return jsonify({"message": "login successful","id":result.inserted_id}), 200
         else:
             return jsonify({"message": "invalid password"}), 401
 

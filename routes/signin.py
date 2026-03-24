@@ -1,7 +1,6 @@
-from flask import Flask, jsonify, request
-from flask_cors import CORS, cross_origin
+from flask import jsonify, request
 from pymongo import MongoClient
-from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import generate_password_hash
 from flask import Blueprint
 
 
@@ -30,7 +29,6 @@ def creationcompteclient():
         return jsonify({"message": "user added"}), 201
         
     except Exception as e:
-        print(f"DEBUG ERROR: {e}")
         return jsonify({"error":"error signing up", "details": str(e)}), 500
 
 @signin_bp.route('/signfreelancer', methods=['POST'])
