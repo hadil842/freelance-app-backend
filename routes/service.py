@@ -18,7 +18,7 @@ def ajoutservice():
                   "prix":data.get("prix"),
                   "tags":data.get("tags"),
                   "description":data.get("description"),
-                  "id_fre":data.get("idfre"),
+                  "id_fre":data.get("id_fre"),
                   "statut":"enattente",
                   "statutachat":"nonachete"}
         result = services.insert_one(newservice)

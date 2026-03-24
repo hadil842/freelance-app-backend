@@ -17,8 +17,9 @@ def ajoutoffre():
         newoffre={"description":data.get("description"),
                   "budget":data.get("budget"),
                   "delais":data.get("delais"),
-                  "id_client":data.get("idcli"),
+                  "id_client":data.get("id_client"),
                   "statut":"enattente"}
+        print(newoffre)
         result = offres.insert_one(newoffre)
         return jsonify({"message": "offre added"}), 201
     
