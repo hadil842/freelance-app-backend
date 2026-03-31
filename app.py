@@ -23,12 +23,11 @@ app.register_blueprint(signin_bp, url_prefix='/signin')
 app.register_blueprint(offre_bp, url_prefix='/offre')
 app.register_blueprint(service_bp, url_prefix='/service')
 
-app.config['JWT_SECRET_KEY'] = 'your-secret-key-change-in-production'
+app.config['JWT_SECRET_KEY'] = 'secret123'
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=2)
-
+jwt = JWTManager(app)
 
 
 if __name__ == "__main__":
     app.run(debug=True)
 
-jwt = JWTManager(app)
