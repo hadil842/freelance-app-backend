@@ -1,4 +1,5 @@
 from flask import Blueprint, jsonify, request
+from flask_jwt_extended import get_jwt, jwt_required
 from pymongo import MongoClient
 
 
@@ -11,14 +12,17 @@ database = client.get_database("mydb")
 services= database.get_collection("service")
 
 @service_bp.route('/ajoutservice', methods=['POST'])
+@jwt_required()
 def ajoutservice():
     try:
         data=request.get_json()
+        claims = get_jwt()
+        freel_id = claims.get('id', 'user')
         newservice={"titre":data.get("titre"),
                   "prix":data.get("prix"),
                   "tags":data.get("tags"),
                   "description":data.get("description"),
-                  "id_fre":data.get("id_fre"),
+                  "id_fre":freel_id,
                   "statut":"enattente",
                   "statutachat":"nonachete"}
         result = services.insert_one(newservice)

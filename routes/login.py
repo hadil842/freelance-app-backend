@@ -1,4 +1,5 @@
 from flask import jsonify, request
+from flask_jwt_extended import create_access_token
 from pymongo import MongoClient
 from werkzeug.security import check_password_hash
 from flask import Blueprint
@@ -25,18 +26,24 @@ def loginclient():
             return jsonify({"message": "user not found"}), 404
         
         if check_password_hash(result.get("password"),data.get("password")):
-            return jsonify({"message": "login successful","id":str(result['_id'])}), 200
+            access_token = create_access_token(
+              identity=data.get("prenom"),
+              additional_claims={'id': str(result['_id'])}
+             )
+            return jsonify({'jwt':access_token}), 200
         else:
             return jsonify({"message": "invalid password"}), 401
 
     except Exception as e:
         print(str(e))
         return jsonify({'error':str(e)}), 500
+    
 @login_bp.route('/loginfreel', methods=['POST'])
 def loginfreel():
     try:
         data = request.get_json()
         freel = {"prenom": data.get("prenom")}
+        
         
         result = freelancer.find_one(freel)
         
@@ -44,7 +51,11 @@ def loginfreel():
             return jsonify({"message": "freelancer not found"}), 404
         
         if check_password_hash(result.get("password"),data.get("password")):
-             return jsonify({"message": "login successful","id":str(result['_id'])}), 200
+            access_token = create_access_token(
+               identity=data.get("prenom"),
+               additional_claims={'id': str(result['_id'])}
+             )
+            return jsonify({'jwt':access_token}), 200
         else:
             return jsonify({"message": "invalid password"}), 401
 
