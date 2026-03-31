@@ -19,7 +19,7 @@ def ajoutservice():
         claims = get_jwt()
         freel_id = claims.get('id', 'user')
         newservice={"titre":data.get("titre"),
-                  "prix":data.get("prix"),
+                  "prix":int(data.get("prix")),
                   "tags":data.get("tags"),
                   "description":data.get("description"),
                   "id_fre":freel_id,
