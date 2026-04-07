@@ -4,7 +4,7 @@ from werkzeug.security import generate_password_hash
 from flask import Blueprint
 
 
-signin_bp = Blueprint('signin', __name__)
+signup_bp = Blueprint('signup', __name__)
 
 uri = "mongodb://localhost:27017/"
 client = MongoClient(uri)  
@@ -12,7 +12,7 @@ database = client.get_database("mydb")
 users = database.get_collection("client")
 freelancer= database.get_collection("freelancer")
 
-@signin_bp.route('/signclient', methods=['POST'])
+@signup_bp.route('/signclient', methods=['POST'])
 def creationcompteclient():
     try:
         data = request.get_json()
@@ -31,7 +31,7 @@ def creationcompteclient():
     except Exception as e:
         return jsonify({"error":"error signing up", "details": str(e)}), 500
 
-@signin_bp.route('/signfreelancer', methods=['POST'])
+@signup_bp.route('/signfreelancer', methods=['POST'])
 def creationcomptefreelancer():
     try:
         data = request.get_json()

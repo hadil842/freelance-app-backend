@@ -14,6 +14,7 @@ database = client.get_database("mydb")
 users = database.get_collection("client")
 freelancer= database.get_collection("freelancer")
 admin= database.get_collection("admin")
+
 @login_bp.route('/loginclient', methods=['POST'])
 def loginclient():
     try:
