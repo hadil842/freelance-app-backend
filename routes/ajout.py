@@ -1,17 +1,41 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint
 from flask_jwt_extended import get_jwt, jwt_required
 from pymongo import MongoClient
+from flask import jsonify, request
 
+ajout_bp = Blueprint('ajout', __name__)
 
-
-service_bp = Blueprint('service', __name__)
 
 uri = "mongodb://localhost:27017/"
 client = MongoClient(uri)  
 database = client.get_database("mydb")
+offres = database.get_collection("offre")
 services= database.get_collection("service")
 
-@service_bp.route('/ajoutservice', methods=['POST'])
+@ajout_bp.route('/ajoutoffre', methods=['POST'])
+@jwt_required()
+def ajoutoffre():
+    try:
+        data=request.get_json()
+        
+        claims = get_jwt()
+        client_id = claims.get('id', 'user')
+        
+        newoffre={"description":data.get("description"),
+                  "budget":int(data.get("budget")),
+                  "delais":data.get("delais"),
+                  "id_client":client_id,
+                  "statut":"enattente"}
+
+        result = offres.insert_one(newoffre)
+        
+        return jsonify({"message": "offre added"}), 201
+    
+    except Exception as e:
+        print(str(e))
+        return jsonify({"error":"error", "details": str(e)}), 500
+    
+@ajout_bp.route('/ajoutservice', methods=['POST'])
 @jwt_required()
 def ajoutservice():
     try:
