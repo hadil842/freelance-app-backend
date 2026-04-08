@@ -35,6 +35,7 @@ def creationcompteclient():
 def creationcomptefreelancer():
     try:
         data = request.get_json()
+        
         newfree = {
             "nom": data.get("nom"),
             "prenom": data.get("prenom"),
@@ -43,7 +44,7 @@ def creationcomptefreelancer():
             "profession": data.get("profession"),
             "status": "encours",
             "bio":data.get("bio"),
-            "competances":data.get("competances"),
+            "competances":data.get("competance"),
             "cv":data.get("cv"),
             "portfolio":data.get("portfolio")
         }
