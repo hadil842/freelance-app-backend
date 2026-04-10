@@ -24,7 +24,7 @@ app.register_blueprint(ajout_bp, url_prefix='/ajout')
 app.register_blueprint(userdata_bp, url_prefix='/userdata')
 
 app.config['JWT_SECRET_KEY'] = 'secret123'
-app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=2)
+app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=3)
 jwt = JWTManager(app)
 
 

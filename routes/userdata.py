@@ -66,7 +66,7 @@ def get_modiffree():
       data = request.get_json()
       claims = get_jwt()
       free_id =str(claims.get('id', 'user'))
-        
+      print(claims)
         
       query = { "_id": ObjectId(free_id)}
       result=freelancers.find_one(query)
@@ -74,7 +74,7 @@ def get_modiffree():
       if check_password_hash(result.get("password"),data.get("password")) :
         new_values = { "$set": {"profession": data.get("profession"),
             "bio":data.get("bio"),
-            "competances":data.get("competance"),
+            "competances":data.get("competances"),
             "cv":data.get("cv"),
             "portfolio":data.get("portfolio")}}
         freelancers.update_one(query, new_values)  

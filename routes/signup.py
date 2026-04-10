@@ -44,7 +44,7 @@ def creationcomptefreelancer():
             "profession": data.get("profession"),
             "status": "encours",
             "bio":data.get("bio"),
-            "competances":data.get("competance"),
+            "competances":data.get("competances"),
             "cv":data.get("cv"),
             "portfolio":data.get("portfolio")
         }
