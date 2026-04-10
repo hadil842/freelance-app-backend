@@ -58,7 +58,7 @@ def loginfreel():
              )
             return jsonify({'jwt':access_token}), 200
         else:
-            return jsonify({"message": "invalid password"}), 401
+            return jsonify({"message": "Invalid Password"}), 401
 
     except Exception as e:
         print(str(e))
@@ -75,7 +75,7 @@ def loginadmin():
         if result is None:
             return jsonify({"message": "admin not found"}), 404
         
-        if result.get("password") == data.get("password"):
+        if check_password_hash(result.get("password"),data.get("password")):
             access_token = create_access_token(
                identity=data.get("prenom"),
                additional_claims={'id': str(result['_id'])}

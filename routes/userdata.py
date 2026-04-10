@@ -3,6 +3,7 @@ from flask import Blueprint
 from flask_jwt_extended import get_jwt, jwt_required
 from pymongo import MongoClient
 from flask import jsonify, request
+from werkzeug.security import check_password_hash
 
 userdata_bp=Blueprint('userdata',__name__)
 
@@ -24,7 +25,7 @@ def get_datacli():
         result=clients.find_one(client)
         
         if result is None:
-            return jsonify({"message": "user not found"}), 404
+            return jsonify({"message": "User not Found"}), 404
         
         return jsonify({"nom":result['nom'],"prenom":result['prenom']
                 ,"profession":result['profession'],"email":result['email']}),200
@@ -46,7 +47,7 @@ def get_datafree():
       result=freelancers.find_one(freel)
         
       if result is None:
-            return jsonify({"message": "user not found"}), 404
+            return jsonify({"message": "User not Found"}), 404
         
       return jsonify({"nom":result['nom'],"prenom":result['prenom']
                 ,"profession":result['profession'],"email":result['email'],
@@ -55,6 +56,33 @@ def get_datafree():
     except Exception as e:
         print(str(e))
         return jsonify({"error":str(e)}),500
-
+    
+    
+@userdata_bp.route('/modifreelancer',methods=['POST'])
+@jwt_required()
+def get_modiffree():
+    try:
+        
+      data = request.get_json()
+      claims = get_jwt()
+      free_id =str(claims.get('id', 'user'))
+        
+        
+      query = { "_id": ObjectId(free_id)}
+      result=freelancers.find_one(query)
+      
+      if check_password_hash(result.get("password"),data.get("password")) :
+        new_values = { "$set": {"profession": data.get("profession"),
+            "bio":data.get("bio"),
+            "competances":data.get("competance"),
+            "cv":data.get("cv"),
+            "portfolio":data.get("portfolio")}}
+        freelancers.update_one(query, new_values)  
+        return jsonify({"message":"Succes"}),200
+      else:
+          return jsonify({"message":"Password Invalid"}),401
+    except Exception as e:
+        print(str(e))
+        return jsonify({"error":str(e)}),500
 
         
