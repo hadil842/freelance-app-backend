@@ -12,6 +12,7 @@ from routes.userdata import userdata_bp
 from routes.login import login_bp
 from routes.signup import signup_bp
 from routes.ajout import ajout_bp
+from routes.afficher import afficher_bp
 
 app = Flask(__name__)
 
@@ -22,6 +23,7 @@ app.register_blueprint(login_bp, url_prefix='/login')
 app.register_blueprint(signup_bp, url_prefix='/signup')
 app.register_blueprint(ajout_bp, url_prefix='/ajout')
 app.register_blueprint(userdata_bp, url_prefix='/userdata')
+app.register_blueprint(afficher_bp, url_prefix='/afficher')
 
 app.config['JWT_SECRET_KEY'] = 'secret123'
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=3)
