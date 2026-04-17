@@ -13,7 +13,6 @@ database = client.get_database("mydb")
 services= database.get_collection("service")
 
 @afficher_bp.route('/services',methods=['GET'])
-#@jwt_required()
 def afficherservices():
     try:
         liste=list(services.find())

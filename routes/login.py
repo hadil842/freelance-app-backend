@@ -19,7 +19,7 @@ admin= database.get_collection("admin")
 def loginclient():
     try:
         data = request.get_json()
-        user = {"prenom": data.get("prenom")}
+        user = {"email": data.get("email")}
         
         result = users.find_one(user)
     
@@ -28,7 +28,7 @@ def loginclient():
         
         if check_password_hash(result.get("password"),data.get("password")):
             access_token = create_access_token(
-            identity=data.get("prenom"),
+            identity=data.get("email"),
             additional_claims={'id': str(result['_id'])}
              )
             return jsonify({'jwt':access_token}), 200
@@ -43,7 +43,7 @@ def loginclient():
 def loginfreel():
     try:
         data = request.get_json()
-        freel = {"prenom": data.get("prenom")}
+        freel = {"email": data.get("email")}
         
         
         result = freelancer.find_one(freel)
@@ -53,7 +53,7 @@ def loginfreel():
         
         if check_password_hash(result.get("password"),data.get("password")):
             access_token = create_access_token(
-               identity=data.get("prenom"),
+               identity=data.get("email"),
                additional_claims={'id': str(result['_id'])}
              )
             return jsonify({'jwt':access_token}), 200
@@ -69,7 +69,7 @@ def loginfreel():
 def loginadmin():
     try:
         data = request.get_json()
-        ad = {"prenom": data.get("prenom")}
+        ad = {"email": data.get("email")}
         result = admin.find_one(ad)
         
         if result is None:
@@ -77,7 +77,7 @@ def loginadmin():
         
         if check_password_hash(result.get("password"),data.get("password")):
             access_token = create_access_token(
-               identity=data.get("prenom"),
+               identity=data.get("email"),
                additional_claims={'id': str(result['_id'])}
              )
             return jsonify({'jwt':access_token}), 200
