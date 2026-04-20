@@ -12,6 +12,7 @@ client = MongoClient(uri)
 database = client.get_database("mydb")
 clients = database.get_collection("client")
 freelancers=database.get_collection("freelancer")
+administrateurs=database.get_collection("admin")
 
 @userdata_bp.route('/client',methods=['POST'])
 @jwt_required()
@@ -85,4 +86,24 @@ def get_modiffree():
         print(str(e))
         return jsonify({"error":str(e)}),500
 
+
+@userdata_bp.route('/admin',methods=['POST'])
+@jwt_required()
+def get_datadmin():
+    try:
+      claims = get_jwt()
+      admin_id =str(claims.get('id', 'user'))
         
+      admin={"_id":ObjectId(admin_id)}
+        
+      result=administrateurs.find_one(admin)
+        
+      if result is None:
+            return jsonify({"message": "User not Found"}), 404
+        
+      return jsonify({"nom":result['nom'],"prenom":result['prenom']
+                ,"email":result['email']}),200
+    except Exception as e:
+        print(str(e))
+        return jsonify({"error":str(e)}),500
+      
