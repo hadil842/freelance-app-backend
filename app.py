@@ -15,6 +15,7 @@ from routes.ajout import ajout_bp
 from routes.afficher import afficher_bp
 from routes.offreservicecompte import offreservcompte_bp 
 from routes.accepter import accepter_bp
+from routes.rejeter import rejeter_bp
 
 app = Flask(__name__)
 
@@ -28,6 +29,7 @@ app.register_blueprint(userdata_bp, url_prefix='/userdata')
 app.register_blueprint(afficher_bp, url_prefix='/afficher')
 app.register_blueprint(offreservcompte_bp, url_prefix='/offreservicecompte')
 app.register_blueprint(accepter_bp, url_prefix='/accepter')
+app.register_blueprint(rejeter_bp, url_prefix='/rejeter')
 
 app.config['JWT_SECRET_KEY'] = 'secret123'
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=3)
