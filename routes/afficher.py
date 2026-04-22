@@ -8,16 +8,28 @@ afficher_bp = Blueprint('afficher', __name__)
 
 
 uri = "mongodb://localhost:27017/"
-client = MongoClient(uri)  
+client = MongoClient(uri) 
+
 database = client.get_database("mydb")
 services= database.get_collection("service")
+freelancers=database.get_collection("freelancer")
 
-@afficher_bp.route('/services',methods=['GET'])
-def afficherservices():
+
+@afficher_bp.route('/services/categorie/<string:tags>',methods=['GET'])
+def afficherservices(tags):
     try:
-        liste=list(services.find())
+        liste=list(services.find({'tags':tags.lower(),'statut':"accepte"}))
+
         for s in liste:
             s['_id']=str(s['_id'])
+            freelancer=freelancers.find_one({"_id":ObjectId(s['id_fre'])})
+            if freelancer:
+                s['nom_free']=freelancer.get('nom','')
+                s['prenom_free']=freelancer.get('prenom','')
+            else:
+                s['nom_free']='Inconnu'
+                s['prenom_free']=''
+
         return jsonify(liste), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -33,5 +45,7 @@ def get_service(id):
         return jsonify(service), 200
     except:
         return jsonify({"error": "Erreur serveur"}), 500
+
+
 
 
