@@ -24,6 +24,8 @@ def ajoutoffre():
         newoffre={"description":data.get("description"),
                   "budget":int(data.get("budget")),
                   "delais":data.get("delais"),
+                  "titre":data.get("titre"),
+                  "tags":data.get("tags"),
                   "id_client":client_id,
                   "statut":"enattente"}
 
