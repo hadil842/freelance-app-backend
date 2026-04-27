@@ -12,6 +12,7 @@ client = MongoClient(uri)
 
 database = client.get_database("mydb")
 services= database.get_collection("service")
+clients=database.get_collection("client")
 freelancers=database.get_collection("freelancer")
 offres=database.get_collection("offre")
 
@@ -52,7 +53,7 @@ def afficheroffrestout():
     try:
         liste=list(offres.find())
         for s in liste:
-            s['id']=str(s['_id'])
+            s['_id']=str(s['_id'])
         return jsonify(liste), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500  
@@ -68,7 +69,7 @@ def get_service(id):
         service = services.find_one({"_id": ObjectId(id)})
         if not service:
             return jsonify({"error": "Service introuvable"}), 404
-        service["id"] = str(service["_id"])
+        service['_id'] = str(service['_id'])
         return jsonify(service), 200
     except:
         return jsonify({"error": "Erreur serveur"}), 500
@@ -76,3 +77,23 @@ def get_service(id):
 
 
 
+
+@afficher_bp.route('/clients',methods=['GET'])
+def afficherclientstout():
+    try:
+        liste=list(clients.find())
+        for s in liste:
+            s['_id']=str(s['_id'])
+        return jsonify(liste), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500  
+
+@afficher_bp.route('/freelancers',methods=['GET'])
+def afficherfreelancerstout():
+    try:
+        liste=list(freelancers.find())
+        for s in liste:
+            s['_id']=str(s['_id'])
+        return jsonify(liste), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500  

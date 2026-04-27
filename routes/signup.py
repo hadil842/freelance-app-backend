@@ -22,7 +22,7 @@ def creationcompteclient():
             "email": data.get("email"),
             "password": generate_password_hash(data.get("password")),
             "profession": data.get("profession"),
-            "status": "encours"
+            "statut": "encours"
         }
         
         result = users.insert_one(newuser)
@@ -42,7 +42,7 @@ def creationcomptefreelancer():
             "email": data.get("email"),
             "password": generate_password_hash(data.get("password")),
             "profession": data.get("profession"),
-            "status": "encours",
+            "statut": "encours",
             "bio":data.get("bio"),
             "competances":data.get("competances"),
             "cv":data.get("cv"),

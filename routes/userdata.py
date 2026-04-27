@@ -14,7 +14,7 @@ clients = database.get_collection("client")
 freelancers=database.get_collection("freelancer")
 administrateurs=database.get_collection("admin")
 
-@userdata_bp.route('/client',methods=['POST'])
+@userdata_bp.route('/client',methods=['GET'])
 @jwt_required()
 def get_datacli():
     try:
@@ -36,7 +36,7 @@ def get_datacli():
         return jsonify({"error":str(e)}),500
 
 
-@userdata_bp.route('/freelancer',methods=['POST'])
+@userdata_bp.route('/freelancer',methods=['GET'])
 @jwt_required()
 def get_datafree():
     try:
@@ -59,7 +59,7 @@ def get_datafree():
         return jsonify({"error":str(e)}),500
     
     
-@userdata_bp.route('/modifreelancer',methods=['POST'])
+@userdata_bp.route('/modifreelancer',methods=['PUT'])
 @jwt_required()
 def get_modiffree():
     try:
@@ -87,7 +87,7 @@ def get_modiffree():
         return jsonify({"error":str(e)}),500
 
 
-@userdata_bp.route('/admin',methods=['POST'])
+@userdata_bp.route('/admin',methods=['GET'])
 @jwt_required()
 def get_datadmin():
     try:

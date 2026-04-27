@@ -13,7 +13,7 @@ database = client.get_database("mydb")
 services= database.get_collection("service")
 offres= database.get_collection("offre")
 
-@offreservcompte_bp.route('/offre',methods=['POST'])
+@offreservcompte_bp.route('/offre',methods=['GET'])
 @jwt_required()
 def offre():
     try:
@@ -32,7 +32,7 @@ def offre():
         print(str(e))
         return jsonify({"error":str(e)}),500
     
-@offreservcompte_bp.route('/service',methods=['POST'])
+@offreservcompte_bp.route('/service',methods=['GET'])
 @jwt_required()
 def service():
     try:
