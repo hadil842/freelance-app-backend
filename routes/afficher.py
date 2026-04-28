@@ -16,7 +16,7 @@ clients=database.get_collection("client")
 freelancers=database.get_collection("freelancer")
 offres=database.get_collection("offre")
 
-
+#service
 @afficher_bp.route('/services',methods=['GET'])
 def afficherservicestout():
     try:
@@ -47,23 +47,7 @@ def afficherservices(tags):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-
-@afficher_bp.route('/offres',methods=['GET'])
-def afficheroffrestout():
-    try:
-        liste=list(offres.find())
-        for s in liste:
-            s['_id']=str(s['_id'])
-        return jsonify(liste), 200
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500  
-    
-    
-    
-    
-
 @afficher_bp.route('/services/<id>',methods=['GET'])
-@jwt_required()
 def get_service(id):
     try:
         service = services.find_one({"_id": ObjectId(id)})
@@ -75,9 +59,39 @@ def get_service(id):
         return jsonify({"error": "Erreur serveur"}), 500
 
 
+#offres
+@afficher_bp.route('/offres',methods=['GET'])
+def afficheroffrestout():
+    try:
+        liste=list(offres.find())
+        for s in liste:
+            s['_id']=str(s['_id'])
+        return jsonify(liste), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500  
+    
 
+@afficher_bp.route('/offres/categorie/<string:tags>',methods=['GET'])
+def afficheroffres(tags):
+    try:
+        liste=list(offres.find({'tags':tags.lower(),'statut':"accepte"}))
 
+        for s in liste:
+            s['_id']=str(s['_id'])
+            client=clients.find_one({"_id":ObjectId(s['id_cli'])})
+            if client:
+                s['nom_cli']=client.get('nom','')
+                s['prenom_cli']=client.get('prenom','')
+            else:
+                s['nom_cli']='Inconnu'
+                s['prenom_cli']=''
 
+        return jsonify(liste), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500  
+    
+
+#client
 @afficher_bp.route('/clients',methods=['GET'])
 def afficherclientstout():
     try:
@@ -88,6 +102,7 @@ def afficherclientstout():
     except Exception as e:
         return jsonify({"error": str(e)}), 500  
 
+#freelancer
 @afficher_bp.route('/freelancers',methods=['GET'])
 def afficherfreelancerstout():
     try:
