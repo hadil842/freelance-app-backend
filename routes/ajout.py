@@ -11,6 +11,7 @@ client = MongoClient(uri)
 database = client.get_database("mydb")
 offres = database.get_collection("offre")
 services= database.get_collection("service")
+propositions=database.get_collection("proposition")
 
 @ajout_bp.route('/ajoutoffre', methods=['POST'])
 @jwt_required()
@@ -53,6 +54,26 @@ def ajoutservice():
                   "statutachat":"nonachete"}
         result = services.insert_one(newservice)
         return jsonify({"message": "service added"}), 201
+    
+    except Exception as e:
+        return jsonify({"error":"error", "details": str(e)}), 500
+    
+
+#ajout proposition
+
+@ajout_bp.route('/ajoutproposition', methods=['POST'])
+@jwt_required()
+def ajoutproposition():
+    try:
+        data=request.get_json()
+        claims = get_jwt()
+        free_id = claims.get('id', 'user')
+        id_offre=data.get("id_offre")
+        newproposition={"description":data.get("description"),
+                  "id_offre":id_offre,
+                  "id_free":free_id}
+        result = propositions.insert_one(newproposition)
+        return jsonify({"message": "proposition added"}), 201
     
     except Exception as e:
         return jsonify({"error":"error", "details": str(e)}), 500
