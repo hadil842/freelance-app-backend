@@ -26,7 +26,7 @@ def ajoutoffre():
                   "delais":data.get("delais"),
                   "titre":data.get("titre"),
                   "tags":data.get("tags"),
-                  "id_client":client_id,
+                  "id_cli":client_id,
                   "statut":"enattente"}
 
         result = offres.insert_one(newoffre)
