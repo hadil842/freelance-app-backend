@@ -15,7 +15,7 @@ services= database.get_collection("service")
 clients=database.get_collection("client")
 freelancers=database.get_collection("freelancer")
 offres=database.get_collection("offre")
-
+propositions=database.get_collection("proposition")
 #service
 @afficher_bp.route('/services',methods=['GET'])
 def afficherservicestout():
@@ -112,3 +112,14 @@ def afficherfreelancerstout():
         return jsonify(liste), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500  
+
+@afficher_bp.route('/propositions',methods=['POST'])
+def afficher():
+    try:
+        data=request.get_json()
+        liste=list(propositions.find({'id_offre':data.get("id_offre")})) 
+        for s in liste:
+            s['_id']=str(s['_id'])
+        return jsonify(liste), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

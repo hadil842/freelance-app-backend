@@ -20,7 +20,7 @@ def offre():
       claims = get_jwt()
       cli_id =str(claims.get('id', 'user'))
     
-      offre={"id_client":str(cli_id)}
+      offre={"id_cli":str(cli_id)}
       
       result=list(offres.find(offre))
       for s in result:
