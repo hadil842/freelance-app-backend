@@ -85,7 +85,7 @@ def afficheroffres(tags):
             else:
                 s['nom_cli']='Inconnu'
                 s['prenom_cli']=''
-
+        
         return jsonify(liste), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500  
@@ -116,8 +116,8 @@ def afficherfreelancerstout():
 @afficher_bp.route('/propositions',methods=['POST'])
 def afficher():
     try:
-        data=request.get_json()
-        liste=list(propositions.find({'id_offre':data.get("id_offre")})) 
+        
+        liste=list(propositions.find()) 
         for s in liste:
             s['_id']=str(s['_id'])
         return jsonify(liste), 200
